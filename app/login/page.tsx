@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { API_ENDPOINTS } from "../../lib/config";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -17,7 +18,7 @@ export default function Login() {
 
     try {
       console.log("Attempting to login with:", { email, password: "***" });
-      const res = await fetch("http://localhost:5000/api/auth/login", {
+      const res = await fetch(API_ENDPOINTS.login, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",

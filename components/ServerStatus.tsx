@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { API_ENDPOINTS } from "../lib/config";
 
 export default function ServerStatus() {
   const [status, setStatus] = useState<"checking" | "online" | "offline">("checking");
@@ -16,7 +17,7 @@ export default function ServerStatus() {
       );
 
       // Race between fetch and timeout
-      const fetchPromise = fetch("http://localhost:5000/", {
+      const fetchPromise = fetch(API_ENDPOINTS.health, {
         method: "GET",
         mode: "cors",
       });

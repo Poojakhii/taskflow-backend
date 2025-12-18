@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import LoadingSpinner from "../../components/LoadingSpinner";
+import { API_ENDPOINTS } from "../../lib/config";
 
 interface User {
   userId: number;
@@ -26,7 +27,7 @@ export default function Profile() {
   const fetchUserData = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:5000/api/profile", {
+      const res = await fetch(API_ENDPOINTS.profile, {
         headers: { Authorization: `Bearer ${token}` },
       });
       

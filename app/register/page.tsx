@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { API_ENDPOINTS } from "../../lib/config";
 
 export default function Register() {
   const [email, setEmail] = useState("");
@@ -32,7 +33,7 @@ export default function Register() {
 
     try {
       console.log("Attempting to register with:", { email, password: "***" });
-      const res = await fetch("http://localhost:5000/api/auth/register", {
+      const res = await fetch(API_ENDPOINTS.register, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
