@@ -1,33 +1,46 @@
-# TaskFlow – Backend API
+# TaskFlow – Full Stack Task Management App
 
-TaskFlow is a backend REST API built for managing users and tasks with secure
-authentication and authorization.
-
-This project was created as part of a backend development assessment.
+TaskFlow is a full-stack task management application with a REST API backend and modern React frontend built with Next.js.
 
 ---
 
 ## Tech Stack
 
+### Backend
 - Node.js
 - Express.js
 - Prisma ORM
 - SQLite (via Prisma)
 - JWT (Authentication & Authorization)
 - bcrypt (Password Hashing)
-- Thunder Client / Postman (API Testing)
+
+### Frontend
+- Next.js 14 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS
+- Responsive Design
 
 ---
 
 ## Features
 
-- User Registration
-- User Login with JWT
+### Backend API
+- User Registration & Login with JWT
 - Role-based Authorization (User/Admin)
 - Task CRUD Operations
 - Protected Routes using Middleware
 - Environment-based configuration
-- Deployed backend API
+
+### Frontend UI
+- Modern, responsive design with Tailwind CSS
+- User authentication (Login/Register)
+- Interactive task dashboard
+- Real-time task management (Create, Update, Delete, Toggle)
+- User profile page
+- Protected routes and navigation
+- Loading states and error handling
+- Mobile-friendly interface
 
 ---
 
@@ -76,15 +89,19 @@ npm install
 npx prisma migrate dev
 ```
 
-3. Start the server
+3. Start the backend server
 ```bash
 node src/server.js
 ```
 
-Server will run on:
+4. In a new terminal, start the frontend
+```bash
+npm run dev
 ```
-http://localhost:5000
-```
+
+The application will be available at:
+- Frontend: `http://localhost:3000`
+- Backend API: `http://localhost:5000`
 
 ---
 
@@ -121,9 +138,14 @@ GET /
 
 ---
 
-## UI Note
+## UI Pages
 
-This project focuses on backend functionality only.
-No frontend UI is implemented as the assessment requirements
-were related to REST APIs, authentication, authorization,
-and database integration.
+- **Home** (`/`) - Landing page with app overview
+- **Login** (`/login`) - User authentication
+- **Register** (`/register`) - User registration
+- **Dashboard** (`/dashboard`) - Main task management interface
+- **Profile** (`/profile`) - User profile information
+
+## Development Notes
+
+The frontend is built with modern React patterns using Next.js App Router, TypeScript for type safety, and Tailwind CSS for styling. The UI is fully responsive and includes proper error handling, loading states, and user feedback.
