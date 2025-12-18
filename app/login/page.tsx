@@ -38,7 +38,7 @@ export default function Login() {
       }
     } catch (err) {
       console.error("Login error:", err);
-      setError(`Network error: ${err.message}. Make sure the backend server is running on port 5000.`);
+      setError(`Network error: Make sure the backend server is running on port 5000.`);
     } finally {
       setLoading(false);
     }
